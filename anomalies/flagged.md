@@ -91,3 +91,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Capture packets with pktmon to identify what devices are broadcasting.
 - **Actual:** Session not elevated; pktmon unavailable.
 - **Resolution:** Used adapter counters instead (152 broadcasts/15s). Recommended user run Wireshark or the Rockwell BOOTP-DHCP tool to see device MACs and requests.
+
+## 20261130-001 – step 1 – 2026-11-30
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Run `docker compose down` on the project stack.
+- **Actual:** `docker compose ps -a` showed no project containers; the stack was already down. Only the shared `traefik-proxy` compose project was running.
+- **Resolution:** No action taken; traefik-proxy left running because it is a separate shared project.
