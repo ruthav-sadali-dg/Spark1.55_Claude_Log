@@ -117,3 +117,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Switch WSL to mirrored networking, restart, stack healthy with gateway URLs working.
 - **Actual:** Device connectivity fixed, but the traefik `proxy` container came back (restart: unless-stopped) with no published ports, so https://*.localtest.me was refused.
 - **Resolution:** `docker compose up -d --force-recreate` in ~/dev/tools/docker/dg-traefik-proxy; ports rebound, URLs 200.
+## 20261130-005 – step 0 – 2026-11-30
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Sweep 10.12.0/1.x from the WSL host to find device responders.
+- **Actual:** First sweep showed zero responders, not even the known-good ATS/CBs. In WSL mirrored mode, `ip route get 10.12.1.70` picks `src 10.11.0.250` (the first IP on eth1), so WSL-host connections to 10.12.1.x fail. The IO-01 container is unaffected.
+- **Resolution:** Re-ran the sweep in Python with sockets bound to 10.12.0.250 / 10.12.1.250 (polled in batches to avoid the select() fd limit). Results were valid: the ATS/CBs were found.
