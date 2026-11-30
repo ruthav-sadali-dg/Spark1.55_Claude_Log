@@ -102,3 +102,18 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** `git pull --ff-only origin dev` to fast-forward 4e4c13c1..e777ca4c.
 - **Actual:** Pull aborted with `Permission denied` on unlink/mkdir under `services/projects/mdc-utilities/...`. ~61k files under `services/` were owned by uid 2003 (the Ignition image user) because `IGNITION_UID/GID` were commented out in `.env`, so gateway startup chowned the bind-mounted checkout. Git rolled back cleanly.
 - **Resolution:** No passwordless sudo, so ran `docker run --rm -v <repo>/services:/w alpine:3.20 chown -R 1000:1000 /w`; uncommented `IGNITION_UID=1000` / `IGNITION_GID=1000` in `.env`; re-ran pull (success). After compose up, ownership stayed at 1000.
+## 20261130-004 – step 0 – 2026-11-30
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Confirm laptop/IO-01 can reach MDC-01-ATS (10.12.1.74) and CB-A1/B1 (10.12.1.70/.71) on Modbus TCP 502.
+- **Actual:** Laptop wired NIC only has 10.12.0.250/24 and 10.11.0.250/24; 10.12.1.x is off-subnet so Windows routes it via Wi-Fi default (10.35.30.254). All 10.12.1.x devices unreachable. WSL in NAT mode inherits this.
+- **Resolution:** Recommended adding 10.12.1.250/24 to the Ethernet adapter (admin required; shell not elevated), handed to user. ATS not visible at L2 on switch is a separate device-side issue.
+## 20261130-004 – step 1 – 2026-11-30
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** After adding 10.12.1.250/24, IO-01 container reaches ATS/CBs on 502.
+- **Actual:** Windows reaches all three on TCP 502; WSL distro and IO-01 container reach none (cannot even ping 10.12.0.1). WSL NAT mode not forwarding to the field Ethernet subnets.
+- **Resolution:** Proposed switching WSL to networkingMode=mirrored (requires wsl --shutdown); pending user approval.
+## 20261130-004 – step 2 – 2026-11-30
+- **Directory:** /home/sadalir/crusoe.mdc.scada (and C:\Users\SadaliR\.wslconfig)
+- **Intended:** Switch WSL to mirrored networking, restart, stack healthy with gateway URLs working.
+- **Actual:** Device connectivity fixed, but the traefik `proxy` container came back (restart: unless-stopped) with no published ports, so https://*.localtest.me was refused.
+- **Resolution:** `docker compose up -d --force-recreate` in ~/dev/tools/docker/dg-traefik-proxy; ports rebound, URLs 200.
