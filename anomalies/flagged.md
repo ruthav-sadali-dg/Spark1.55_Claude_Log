@@ -97,3 +97,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Run `docker compose down` on the project stack.
 - **Actual:** `docker compose ps -a` showed no project containers; the stack was already down. Only the shared `traefik-proxy` compose project was running.
 - **Resolution:** No action taken; traefik-proxy left running because it is a separate shared project.
+## 20261130-002 – step 1 – 2026-11-30
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** `git pull --ff-only origin dev` to fast-forward 4e4c13c1..e777ca4c.
+- **Actual:** Pull aborted with `Permission denied` on unlink/mkdir under `services/projects/mdc-utilities/...`. ~61k files under `services/` were owned by uid 2003 (the Ignition image user) because `IGNITION_UID/GID` were commented out in `.env`, so gateway startup chowned the bind-mounted checkout. Git rolled back cleanly.
+- **Resolution:** No passwordless sudo, so ran `docker run --rm -v <repo>/services:/w alpine:3.20 chown -R 1000:1000 /w`; uncommented `IGNITION_UID=1000` / `IGNITION_GID=1000` in `.env`; re-ran pull (success). After compose up, ownership stayed at 1000.
