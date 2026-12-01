@@ -137,3 +137,11 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Verify devices answer at new 10.12.2.x NAT addresses after SW20A cleanup.
 - **Actual:** All tests failed because the laptop Ethernet adapter was Disconnected (link down). Its IPs showed Deprecated/Tentative and traffic fell back to Wi-Fi.
 - **Resolution:** Asked user to reconnect the wired link; re-test pending. Lesson: check `Get-NetAdapter Ethernet` status before blaming switch config.
+## 20261201-002 – step 6 – 2026-12-01
+- **Directory:** switch R101-SW20A-OT-CORE-A config review / laptop
+- **Intended:** Verify post-NAT 10.12.2.x reachability from the laptop on SW20A Et3.
+- **Actual:** Laptop Ethernet adapter is Disconnected (no wired link from this machine), so nothing could be tested. The config review found Et22 (PLC-A1) is access VLAN 420, not field VLAN 410.
+- **Resolution:**
+  - Advised testing with TCP rather than ping. On 20261130, NATed devices answered TCP 502 but not ICMP.
+  - Corrected the earlier PLC advice: either give the PLC a native 10.12.x/16 address (gateway 10.12.0.1), or move Et22 to VLAN 410 and add the NAT line.
+  - The plaintext admin secret in the pasted config was not logged ([REDACTED]); advised rotation.
