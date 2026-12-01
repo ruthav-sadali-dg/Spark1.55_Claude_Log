@@ -127,3 +127,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Produce removal lines for stale 10.12.1.x static NAT on switch A.
 - **Actual:** Also found PLC-A1 (Ethernet22, description NAT-10.12.2.86) has no `ip nat destination static` entry at all. Field VLAN 410 is local-only, so the PLC at 10.11.0.86 is unreachable from 10.12.x. This is the root cause of PLC-1 not visible in 20261130-005.
 - **Resolution:** Offered optional `ip nat destination static 10.12.2.86 10.11.0.86` and noted the IO-01 PLC-1 hostname (10.12.0.86) must change to match.
+## 20261201-002 – step 3 – 2026-12-01
+- **Directory:** switch R101-SW20A-OT-CORE-A (user-run)
+- **Intended:** After removal, `show ip nat translation` lists only the 10.12.2.x static entries.
+- **Actual:** All 20 entries (10.12.1.x and 10.12.2.x) still present as DST ST on Vlan420; no .86 entry.
+- **Resolution:** Pending. Asked the user for `show running-config interfaces Vlan420` to tell unapplied config apart from stale hardware entries.
