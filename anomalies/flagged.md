@@ -145,3 +145,8 @@ Steps where the actual result deviated from the stated intent.
   - Advised testing with TCP rather than ping. On 20261130, NATed devices answered TCP 502 but not ICMP.
   - Corrected the earlier PLC advice: either give the PLC a native 10.12.x/16 address (gateway 10.12.0.1), or move Et22 to VLAN 410 and add the NAT line.
   - The plaintext admin secret in the pasted config was not logged ([REDACTED]); advised rotation.
+## 20261201-003 – step 1 – 2026-12-01
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** `scripts/generate_devices.py --prune --scan` renders specs and makes running IO-01 rescan.
+- **Actual:** Render succeeded (43 changes) but `scan FAILED (403)`. The gateway rejected the rescan API call.
+- **Resolution:** `docker compose restart IO-01` loaded the new resources. Root cause of the 403 (API token permissions) not investigated.
