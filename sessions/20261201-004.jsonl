@@ -1,0 +1,3 @@
+{"type":"session_start","session_id":"20261201-004","timestamp":"2026-12-01T13:36:25.5797805-07:00","cwd":"/home/sadalir/crusoe.mdc.scada","task":"Bring down the crusoe.mdc.scada docker compose stack."}
+{"type":"intent","step":1,"timestamp":"2026-12-01T13:36:25.5797805-07:00","tool":"PowerShell->wsl","command":"cd ~/crusoe.mdc.scada && docker compose down","purpose":"Stop the sny-edge stack","expected":"All sny-edge containers and network removed"}
+{"type":"result","step":1,"timestamp":"2026-12-01T13:36:45.4731410-07:00","status":"success","output":"frontend, liquibase, IO-01, backend, postgres-db, broker stopped/removed; sny-edge_default network removed; compose ps -a empty","deviation":false,"deviation_notes":""}
