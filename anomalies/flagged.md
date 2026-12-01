@@ -132,3 +132,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** After removal, `show ip nat translation` lists only the 10.12.2.x static entries.
 - **Actual:** All 20 entries (10.12.1.x and 10.12.2.x) still present as DST ST on Vlan420; no .86 entry.
 - **Resolution:** Pending. Asked the user for `show running-config interfaces Vlan420` to tell unapplied config apart from stale hardware entries.
+## 20261201-002 – step 5 – 2026-12-01
+- **Directory:** laptop network (Windows)
+- **Intended:** Verify devices answer at new 10.12.2.x NAT addresses after SW20A cleanup.
+- **Actual:** All tests failed because the laptop Ethernet adapter was Disconnected (link down). Its IPs showed Deprecated/Tentative and traffic fell back to Wi-Fi.
+- **Resolution:** Asked user to reconnect the wired link; re-test pending. Lesson: check `Get-NetAdapter Ethernet` status before blaming switch config.
