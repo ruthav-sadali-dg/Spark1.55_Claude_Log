@@ -122,3 +122,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Sweep 10.12.0/1.x from the WSL host to find device responders.
 - **Actual:** First sweep showed zero responders, not even the known-good ATS/CBs. In WSL mirrored mode, `ip route get 10.12.1.70` picks `src 10.11.0.250` (the first IP on eth1), so WSL-host connections to 10.12.1.x fail. The IO-01 container is unaffected.
 - **Resolution:** Re-ran the sweep in Python with sockets bound to 10.12.0.250 / 10.12.1.250 (polled in batches to avoid the select() fd limit). Results were valid: the ATS/CBs were found.
+## 20261201-002 – step 2 – 2026-12-01
+- **Directory:** /home/sadalir/crusoe.mdc.scada (switch R101-SW20A-OT-CORE-A config review)
+- **Intended:** Produce removal lines for stale 10.12.1.x static NAT on switch A.
+- **Actual:** Also found PLC-A1 (Ethernet22, description NAT-10.12.2.86) has no `ip nat destination static` entry at all. Field VLAN 410 is local-only, so the PLC at 10.11.0.86 is unreachable from 10.12.x. This is the root cause of PLC-1 not visible in 20261130-005.
+- **Resolution:** Offered optional `ip nat destination static 10.12.2.86 10.11.0.86` and noted the IO-01 PLC-1 hostname (10.12.0.86) must change to match.
