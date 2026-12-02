@@ -150,3 +150,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** `scripts/generate_devices.py --prune --scan` renders specs and makes running IO-01 rescan.
 - **Actual:** Render succeeded (43 changes) but `scan FAILED (403)`. The gateway rejected the rescan API call.
 - **Resolution:** `docker compose restart IO-01` loaded the new resources. Root cause of the 403 (API token permissions) not investigated.
+## 20261202-001 – step 1 – 2026-12-02
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Read dew point registers for each temp/hum sensor from InfraSensing_Hub_Register_Map.xlsx.
+- **Actual:** The map has only Temperature and Humidity rows (MDC-01-HUB-1, 10.12.1.48, ports 1-6); no dew point entries, and nothing in the repo either.
+- **Resolution:** Reported that dew point isn't mapped; gave the likely registers from the port x 10 block convention (state = port x 10 + 5, value = 2000 + that), flagged unverified, and suggested confirming in the hub GUI or with a Modbus read.
