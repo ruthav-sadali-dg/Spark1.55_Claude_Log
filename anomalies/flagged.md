@@ -166,3 +166,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Get ATS setpoint values from the ATS SOPs.
 - **Actual:** The SOPs (Confluence MHT exports) list only the system configuration (application, priority, wiring, tag name). They have no numeric pick-up/drop-out or delay values, and the source .enc config files are encrypted.
 - **Resolution:** Used the Ekip Connect PDF export of the MDC21 ATS (Project config files\RK\MDC21\TruONE_Touch_Tag_Name___261109_110644 1.pdf) as the reference. Flagged where it conflicts with the SOP.
+## 20261204-003 – step 1 – 2026-12-04
+- **Directory:** \\wsl.localhost\Ubuntu-24.04\home\sadalir\crusoe.mdc.scada
+- **Intended:** Read user's notes PDFs and Oxide careers pages for career-fit analysis.
+- **Actual:** Daily Note Tracker.pdf contains plaintext device credentials; 6 of 18 Oxide role pages were not fetched.
+- **Resolution:** Credentials not copied to logs ([REDACTED]); flagged to user. Analysis based on the 12 roles read.
