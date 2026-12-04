@@ -155,3 +155,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Read dew point registers for each temp/hum sensor from InfraSensing_Hub_Register_Map.xlsx.
 - **Actual:** The map has only Temperature and Humidity rows (MDC-01-HUB-1, 10.12.1.48, ports 1-6); no dew point entries, and nothing in the repo either.
 - **Resolution:** Reported that dew point isn't mapped; gave the likely registers from the port x 10 block convention (state = port x 10 + 5, value = 2000 + that), flagged unverified, and suggested confirming in the hub GUI or with a Modbus read.
+
+## 20261204-001 – step 2 – 2026-12-04
+- **Directory:** \\wsl.localhost\Ubuntu-24.04\home\sadalir\crusoe.mdc.scada
+- **Intended:** Parse CMDB/BOM .xlsx files via `wsl -- bash -c '...python3 -I ...openpyxl'`.
+- **Actual:** Regex args were mangled by the zsh login shell (`no matches found: SW[0-9]`), then `ModuleNotFoundError: openpyxl`.
+- **Resolution:** Put commands in a scratchpad bash script run with `wsl -e bash script.sh`; rewrote the xlsx reader using stdlib zipfile + xml.etree.
