@@ -161,3 +161,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Parse CMDB/BOM .xlsx files via `wsl -- bash -c '...python3 -I ...openpyxl'`.
 - **Actual:** Regex args were mangled by the zsh login shell (`no matches found: SW[0-9]`), then `ModuleNotFoundError: openpyxl`.
 - **Resolution:** Put commands in a scratchpad bash script run with `wsl -e bash script.sh`; rewrote the xlsx reader using stdlib zipfile + xml.etree.
+## 20261204-002 – step 1 – 2026-12-04
+- **Directory:** \\wsl.localhost\Ubuntu-24.04\home\sadalir\crusoe.mdc.scada
+- **Intended:** Get ATS setpoint values from the ATS SOPs.
+- **Actual:** The SOPs (Confluence MHT exports) list only the system configuration (application, priority, wiring, tag name). They have no numeric pick-up/drop-out or delay values, and the source .enc config files are encrypted.
+- **Resolution:** Used the Ekip Connect PDF export of the MDC21 ATS (Project config files\RK\MDC21\TruONE_Touch_Tag_Name___261109_110644 1.pdf) as the reference. Flagged where it conflicts with the SOP.
