@@ -171,3 +171,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Read user's notes PDFs and Oxide careers pages for career-fit analysis.
 - **Actual:** Daily Note Tracker.pdf contains plaintext device credentials; 6 of 18 Oxide role pages were not fetched.
 - **Resolution:** Credentials not copied to logs ([REDACTED]); flagged to user. Analysis based on the 12 roles read.
+
+## 20261207-001 – step 1 – 2026-12-07
+- **Directory:** \\wsl.localhost\Ubuntu-24.04\home\sadalir\crusoe.mdc.scada
+- **Intended:** Configure GPU-MDC IOT UPS comms over Modbus TCP per "IOT UPS-Modbus Mapping.pdf".
+- **Actual:** Repo docs (docs/src/3-ignition/2-device-connections.md) state the APC NMC on these UPSs has no Modbus; SCADA polls via SNMPv1 udp/161 (snmp-iot-ups.json). CMDB GPU sheet has IOT-UPS-A on Et13 (same port as FIC-UPS-B) and differs from Core sheet ports. Construction SNMP config only defines MDC-01..03 IOT UPS instances.
+- **Resolution:** Answered with SNMPv1 as the comms method; flagged port conflict and missing MDC-04..10 instances to the user for verification.
