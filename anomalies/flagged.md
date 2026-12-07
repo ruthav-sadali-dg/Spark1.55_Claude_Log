@@ -177,3 +177,17 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Configure GPU-MDC IOT UPS comms over Modbus TCP per "IOT UPS-Modbus Mapping.pdf".
 - **Actual:** Repo docs (docs/src/3-ignition/2-device-connections.md) state the APC NMC on these UPSs has no Modbus; SCADA polls via SNMPv1 udp/161 (snmp-iot-ups.json). CMDB GPU sheet has IOT-UPS-A on Et13 (same port as FIC-UPS-B) and differs from Core sheet ports. Construction SNMP config only defines MDC-01..03 IOT UPS instances.
 - **Resolution:** Answered with SNMPv1 as the comms method; flagged port conflict and missing MDC-04..10 instances to the user for verification.
+
+## 20261207-003 – step 2 – 2026-12-07
+- **Directory:** \\wsl.localhost\Ubuntu-24.04\home\sadalir\crusoe.mdc.scada
+- **Intended:** Connect Ekip Connect to Main CB A1 at 10.11.0.70 over Ethernet, the same way Main CB B1 at 10.11.0.71 already connects.
+- **Actual:**
+  - Ping to .70 succeeds.
+  - A TCP connection to port 502 fails (Test-NetConnection TcpTestSucceeded=False).
+  - Ekip Connect cannot discover the breaker.
+- **Resolution:** Advised the user to:
+  1. Compare the A1 and B1 Ekip Com Modbus TCP settings on the Ekip touch display.
+  2. Confirm Modbus TCP is enabled and the settings are saved.
+  3. Power-cycle the trip unit and Com module.
+  4. Re-test port 502.
+  5. Fall back to the T&P USB connection if needed.
