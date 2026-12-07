@@ -191,3 +191,14 @@ Steps where the actual result deviated from the stated intent.
   3. Power-cycle the trip unit and Com module.
   4. Re-test port 502.
   5. Fall back to the T&P USB connection if needed.
+
+## 20261207-003 – step 3 – 2026-12-07
+- **Directory:** \\wsl.localhost\Ubuntu-24.04\home\sadalir\crusoe.mdc.scada
+- **Intended:** Main CB A1 has an Ekip Com Modbus TCP module (BOM part ZEAMODTCP / 1SDA074151R1), the same as CB B1.
+- **Actual:** CB A1 has an Ekip Com EtherNet/IP module. TCP port 44818 is open and port 502 is closed.
+- **Impact:** Ekip Connect cannot reach A1 over Ethernet. Ignition (modbus-emax.json) cannot poll A1.
+- **Resolution:**
+  - Recommended replacing the module with the BOM-specified Modbus TCP part. This must be done de-energized, under LOTO, by qualified personnel.
+  - Until then, configure A1 over the T&P USB connection.
+  - Raise the mismatch with the PM/vendor and record it on the BOM walk-down.
+  - The MDC unit number was not stated by the user.
