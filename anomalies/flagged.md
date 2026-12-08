@@ -202,3 +202,15 @@ Steps where the actual result deviated from the stated intent.
   - Until then, configure A1 over the T&P USB connection.
   - Raise the mismatch with the PM/vendor and record it on the BOM walk-down.
   - The MDC unit number was not stated by the user.
+
+## 20261208-004 – step 1 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Run docker inspect with Go-template quoting inline via `wsl -- bash -lc "..."` from PowerShell.
+- **Actual:** `zsh:1: unmatched '` (quoting mangled across PowerShell -> wsl -> zsh).
+- **Resolution:** Put the commands in a .sh in the scratchpad and run `wsl -d Ubuntu-24.04 -- bash /mnt/c/.../script.sh`.
+
+## 20261208-004 – step 2 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Read gateway hostnames from Traefik labels on the containers.
+- **Actual:** No router labels or published ports; GATEWAY_PUBLIC_ADDRESS hostnames (sny-be-p.localtest.me etc.) return 404.
+- **Resolution:** Used README hostnames frontend/backend/io-01.localtest.me, verified with /StatusPing.
