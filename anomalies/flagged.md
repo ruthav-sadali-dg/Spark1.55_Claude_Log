@@ -220,3 +220,15 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** After pulling dev (session 003) the frontend should show MDCs.
 - **Actual:** Frontend empty, no MDCs. Log: gateway network outgoing to SNK-01-BE-P failed with UnknownHostException. Breaking commit #123 renamed SITE_CODE SNK -> SNK-01 in .env.template and frontend config, but the local gitignored .env still had SITE_CODE=SNY, so the backend container hostname was SNY-BE-P.
 - **Resolution:** compose down (old sny-edge project), backed up .env, set SITE_CODE=SNK-01 / SITE_CODE_LOWER=snk-01, compose up. Stack now runs as snk-01-edge with fresh volumes; frontend gateway network connection to SNK-01-BE-P Running.
+
+## 20261208-006 – step 1 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** IO-01 runs only the SNK-01 tag tree after pulling #123 and fixing .env.
+- **Actual:** Gitignored runtime tag-definition dir (bind-mounted io-01/config) still had stale Crusoe/SNY trees from 2026-11-18, so IO-01 ran and published both the SNY and SNK-01 trees.
+- **Resolution:** Moved the 17 SNY dirs to ~/crusoe-backups/tagdef-SNY-20261208/ and restarted IO-01.
+
+## 20261208-006 – step 3 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Devices showing Connected should have values.
+- **Actual:** SNMP devices (IOT UPS, IOT PDU, rack PDUs) show Connected but log "GET failed: no response". From the IO-01 container, only MDC-03-IOT-UPS-B (10.12.3.81) is reachable. The laptop lost its 10.11.0.250/10.12.1.250 aliases, and 172.24.102.x rack PDUs are unreachable.
+- **Resolution:** Reported to the user. Needs network fixes (re-add adapter IPs/routes, access to the 172.24.102.x PDU network) and the MDC-03 top IOT UPS powered on. No config change made.
