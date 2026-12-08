@@ -238,3 +238,15 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Find UDT OIDs that MDC-03-IOT-UPS-B (10.12.3.81) does not support, to explain the null values.
 - **Actual:** Every OID in the APC SmartUPS v1_0_0 UDT returned a valid value. Data reaches the backend MQTT Engine, and the HMI path resolves correctly.
 - **Resolution:** Asked the user which screen and fields show null, and to hard-reload after the session 006 IO-01 restart (stale SNY duplicates removed).
+
+## 20261208-008 – step 1 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** The Points List page shows values for ATS, IOT UPS-B and the IOT PDUs.
+- **Actual:** Everything null. Regression from #123: the one-line links ATS as `ATS` (folder is now `ATS-01`), and the RIOT/UPS-x, RIOT/PDU-x and DC-Distribution/UPS-x folders match the generic UPS/PDU types, so the page reads the wrong point names.
+- **Resolution:** Local fix (not committed) in Perspective/PointsList/code.py (MATCHERS + get_points equipment from DISPLAY_NAMES) and MDC_New view (ATS -> ATS-01). Frontend restarted.
+
+## 20261208-008 – step 3 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Only the two edited files modified.
+- **Actual:** The gateways also modified tracked system-properties/resource.json (backend, frontend, io-01) and created a new incoming gateway-network record.
+- **Resolution:** Left untouched; told the user to discard them before committing.
