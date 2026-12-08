@@ -250,3 +250,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Only the two edited files modified.
 - **Actual:** The gateways also modified tracked system-properties/resource.json (backend, frontend, io-01) and created a new incoming gateway-network record.
 - **Resolution:** Left untouched; told the user to discard them before committing.
+
+## 20261208-009 – step 2 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Read the Tmax CB-A1 L-N voltage and neutral-current registers directly over Modbus (10.12.3.70) to see if the trip unit measures them.
+- **Actual:** Unit 1, 1-based: exception 11 (gateway target no response). Zero-based: all zeros, even for VAB, which is live in Ignition.
+- **Resolution:** Inconclusive. Root cause found from config instead (hasNeutral=0 disables the L-N tags). Asked the user to confirm the neutral wiring before enabling.
