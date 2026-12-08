@@ -232,3 +232,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Devices showing Connected should have values.
 - **Actual:** SNMP devices (IOT UPS, IOT PDU, rack PDUs) show Connected but log "GET failed: no response". From the IO-01 container, only MDC-03-IOT-UPS-B (10.12.3.81) is reachable. The laptop lost its 10.11.0.250/10.12.1.250 aliases, and 172.24.102.x rack PDUs are unreachable.
 - **Resolution:** Reported to the user. Needs network fixes (re-add adapter IPs/routes, access to the 172.24.102.x PDU network) and the MDC-03 top IOT UPS powered on. No config change made.
+
+## 20261208-007 – step 2 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Find UDT OIDs that MDC-03-IOT-UPS-B (10.12.3.81) does not support, to explain the null values.
+- **Actual:** Every OID in the APC SmartUPS v1_0_0 UDT returned a valid value. Data reaches the backend MQTT Engine, and the HMI path resolves correctly.
+- **Resolution:** Asked the user which screen and fields show null, and to hard-reload after the session 006 IO-01 restart (stale SNY duplicates removed).
