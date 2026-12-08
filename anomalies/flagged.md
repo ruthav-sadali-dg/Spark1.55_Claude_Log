@@ -214,3 +214,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Read gateway hostnames from Traefik labels on the containers.
 - **Actual:** No router labels or published ports; GATEWAY_PUBLIC_ADDRESS hostnames (sny-be-p.localtest.me etc.) return 404.
 - **Resolution:** Used README hostnames frontend/backend/io-01.localtest.me, verified with /StatusPing.
+
+## 20261208-005 – step 1 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** After pulling dev (session 003) the frontend should show MDCs.
+- **Actual:** Frontend empty, no MDCs. Log: gateway network outgoing to SNK-01-BE-P failed with UnknownHostException. Breaking commit #123 renamed SITE_CODE SNK -> SNK-01 in .env.template and frontend config, but the local gitignored .env still had SITE_CODE=SNY, so the backend container hostname was SNY-BE-P.
+- **Resolution:** compose down (old sny-edge project), backed up .env, set SITE_CODE=SNK-01 / SITE_CODE_LOWER=snk-01, compose up. Stack now runs as snk-01-edge with fresh volumes; frontend gateway network connection to SNK-01-BE-P Running.
