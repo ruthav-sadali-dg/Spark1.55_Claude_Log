@@ -256,3 +256,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Read the Tmax CB-A1 L-N voltage and neutral-current registers directly over Modbus (10.12.3.70) to see if the trip unit measures them.
 - **Actual:** Unit 1, 1-based: exception 11 (gateway target no response). Zero-based: all zeros, even for VAB, which is live in Ignition.
 - **Resolution:** Inconclusive. Root cause found from config instead (hasNeutral=0 disables the L-N tags). Asked the user to confirm the neutral wiring before enabling.
+
+## 20261208-010 – step 1 – 2026-12-08
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** The IOT PDU Points List shows values once the PointsList mapping is fixed (session 008).
+- **Actual:** Still all null. Only MDC-01 had IOT PDU tag instances. MDC-02/03 had SNMP device connections but no tags; MDC-04 has neither.
+- **Resolution:** Created BAS/RIOT/PDU-A/B.json for MDC-02 and MDC-03 (AP79XX v1_0_0 UDT), restarted IO-01, and confirmed the MDC-03 PDUs answer every UDT OID. Not committed.
