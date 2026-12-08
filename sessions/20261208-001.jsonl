@@ -1,0 +1,3 @@
+{"type":"session_start","session_id":"20261208-001","timestamp":"2026-12-08T08:57:45-07:00","cwd":"/home/sadalir/crusoe.mdc.scada","task":"Troubleshoot top IOT UPS (APC Smart-UPS, core unit) that will not turn on with long press despite having input power"}
+{"type":"intent","step":1,"timestamp":"2026-12-08T08:57:45-07:00","tool":"Grep","command":"grep -i iot.?ups in repo","purpose":"Identify IOT UPS make/model","expected":"Find UPS make/model"}
+{"type":"result","step":1,"timestamp":"2026-12-08T08:57:45-07:00","status":"success","output":"docs/src/3-ignition/2-device-connections.md: APC Smart-UPS IOT UPSes (MDC-01-IOT-UPS-A/B), SNMP via NMC","deviation":false,"deviation_notes":""}
