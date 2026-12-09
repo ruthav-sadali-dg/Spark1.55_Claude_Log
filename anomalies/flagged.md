@@ -274,3 +274,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Fix the project-chain wording in the doc with a find/replace.
 - **Actual:** Refused with find_none, because the quote included markdown backticks the doc stores as code formatting.
 - **Resolution:** Resent quoting the plain text. Also found while documenting: MDC-03-PLC-1 is configured at 10.12.0.86 (others use 10.12.<MDC>.86). Raised with the user as a doc comment.
+
+## 20261209-005 – step 1 – 2026-12-09
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Find why MDC-03 ATS data was lost after a brief power loss.
+- **Actual:** 10.12.3.74:502 accepts connections, but every read for unit 1 returns Modbus exception 11 (gateway target device failed to respond). Ignition logs no timeouts, because the device answers with exceptions.
+- **Resolution:** Field action handed to the user: check that the TruONE controller has booted, then power-cycle or reset its Modbus TCP comms module and check the internal link. Ignition needs no change.
