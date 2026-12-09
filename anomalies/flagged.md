@@ -280,3 +280,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Find why MDC-03 ATS data was lost after a brief power loss.
 - **Actual:** 10.12.3.74:502 accepts connections, but every read for unit 1 returns Modbus exception 11 (gateway target device failed to respond). Ignition logs no timeouts, because the device answers with exceptions.
 - **Resolution:** Field action handed to the user: check that the TruONE controller has booted, then power-cycle or reset its Modbus TCP comms module and check the internal link. Ignition needs no change.
+
+## 20261209-006 – step 1 – 2026-12-09
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Find why PLC data is missing after the power loss, even after the user updated the PLC IP.
+- **Actual:** MDC-03-PLC-1 at 10.12.3.86 is healthy (CompactLogix 5069-L310ER, running, no faults), and IO-01 has had good-quality PrimaryPLC values since 16:04 CST. MDC-03-PLC-2 (10.12.3.87) is unreachable, and the HVAC-01..03 instances use ActivePLC=MDC-03-PLC-2.
+- **Resolution:** Reported to the user. Waiting to hear which screen or points are empty. Possible fix: point PLC-2 at the right IP, or change ActivePLC.
