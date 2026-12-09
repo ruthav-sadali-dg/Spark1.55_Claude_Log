@@ -268,3 +268,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** The IOT UPSes are pingable on their post-NAT IPs, so they should be Connected in Ignition.
 - **Actual:** All IOT UPS SNMP GETs from IO-01 failed. From the WSL host, SNMP to 10.12.3.80/.81 worked, and TCP from the container worked. The laptop's network had changed overnight: Ethernet 10.12.0.250/24 -> /16 (direct on-link instead of routed via 10.12.0.1), plus a new Wi-Fi 10.35.31.232/23. IO-01 had been running since before the change.
 - **Resolution:** Restarted IO-01. The MDC-03 IOT UPS A/B (and PDUs) recovered immediately; this points to stale UDP NAT/conntrack state from before the network change (could not confirm, conntrack not installed). MDC-01/02 (10.12.1.x/10.12.2.x) are genuinely unreachable: no ARP or ping.
+
+## 20261209-002 – step 4 – 2026-12-09
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Fix the project-chain wording in the doc with a find/replace.
+- **Actual:** Refused with find_none, because the quote included markdown backticks the doc stores as code formatting.
+- **Resolution:** Resent quoting the plain text. Also found while documenting: MDC-03-PLC-1 is configured at 10.12.0.86 (others use 10.12.<MDC>.86). Raised with the user as a doc comment.
