@@ -262,3 +262,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** The IOT PDU Points List shows values once the PointsList mapping is fixed (session 008).
 - **Actual:** Still all null. Only MDC-01 had IOT PDU tag instances. MDC-02/03 had SNMP device connections but no tags; MDC-04 has neither.
 - **Resolution:** Created BAS/RIOT/PDU-A/B.json for MDC-02 and MDC-03 (AP79XX v1_0_0 UDT), restarted IO-01, and confirmed the MDC-03 PDUs answer every UDT OID. Not committed.
+
+## 20261209-001 – step 1 – 2026-12-09
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** The IOT UPSes are pingable on their post-NAT IPs, so they should be Connected in Ignition.
+- **Actual:** All IOT UPS SNMP GETs from IO-01 failed. From the WSL host, SNMP to 10.12.3.80/.81 worked, and TCP from the container worked. The laptop's network had changed overnight: Ethernet 10.12.0.250/24 -> /16 (direct on-link instead of routed via 10.12.0.1), plus a new Wi-Fi 10.35.31.232/23. IO-01 had been running since before the change.
+- **Resolution:** Restarted IO-01. The MDC-03 IOT UPS A/B (and PDUs) recovered immediately; this points to stale UDP NAT/conntrack state from before the network change (could not confirm, conntrack not installed). MDC-01/02 (10.12.1.x/10.12.2.x) are genuinely unreachable: no ARP or ping.
