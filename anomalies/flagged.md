@@ -286,3 +286,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Find why PLC data is missing after the power loss, even after the user updated the PLC IP.
 - **Actual:** MDC-03-PLC-1 at 10.12.3.86 is healthy (CompactLogix 5069-L310ER, running, no faults), and IO-01 has had good-quality PrimaryPLC values since 16:04 CST. MDC-03-PLC-2 (10.12.3.87) is unreachable, and the HVAC-01..03 instances use ActivePLC=MDC-03-PLC-2.
 - **Resolution:** Reported to the user. Waiting to hear which screen or points are empty. Possible fix: point PLC-2 at the right IP, or change ActivePLC.
+
+## 20261211-001 – step 2 – 2026-12-11
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Gateway and historian backups "as of 12/08/2026".
+- **Actual:** No 12-08 backups existed, and a .gwbk can only capture current state. The alarm_events.eventtime column is stored as naive CST, while Postgres runs in UTC, so the cutoff was applied at 06:00 CST instead of midnight.
+- **Resolution:** Made historian and alarm dumps cut off at the end of 12-08 CST. Checked that no alarm events fell in the 6-hour gap. Told the user the 12-09 11:30 .gwbk files are the closest gateway backups.
