@@ -292,3 +292,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Gateway and historian backups "as of 12/08/2026".
 - **Actual:** No 12-08 backups existed, and a .gwbk can only capture current state. The alarm_events.eventtime column is stored as naive CST, while Postgres runs in UTC, so the cutoff was applied at 06:00 CST instead of midnight.
 - **Resolution:** Made historian and alarm dumps cut off at the end of 12-08 CST. Checked that no alarm events fell in the 6-hour gap. Told the user the 12-09 11:30 .gwbk files are the closest gateway backups.
+
+## 20261214-001 – step 1 – 2026-12-14
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Reach devices on a 7010 switch from a laptop with a static 10.11.0.251/24.
+- **Actual:** Link was up and multicast frames arrived (likely STP/LLDP), but there were no ARP replies and 0 broadcasts received.
+- **Resolution:** Advised the user to check the port's VLAN and port security, try a port next to a live device, and confirm the device subnet. A pktmon LLDP capture was offered.
