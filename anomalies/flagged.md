@@ -304,3 +304,15 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Fast-forward dev to origin/dev.
 - **Actual:** Uncommitted local fixes (PointsList/code.py) overlapped with incoming upstream changes (8 commits, 3277 files, through e45e018c #136).
 - **Resolution:** `git stash push -u`, `git pull --ff-only`, `git stash pop`. Popped cleanly; MDC_New view.json edit followed upstream's move into the spark-155 project.
+
+## 20261215-003 – step 1 – 2026-12-15
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Create MDC-05 device connections on IO-01.
+- **Actual:** #136 already added the MDC-05 specs (`config/devices/connections/construction/*.json`). Only the rendered (gitignored) resources were missing.
+- **Resolution:** Ran `scripts/generate_devices.py` and kept only the 54 MDC-05 resources. Removed the other 78 that were rendered but not requested (MDC-04 non-PDU, MDC-06, Dehumidifiers, Core PLC).
+
+## 20261215-003 – step 3 – 2026-12-15
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Have the MDC-05 devices connect.
+- **Actual:** No 10.12.5.x devices answered. The MDC-03 PLC also failed to answer, so the laptop is off the construction network.
+- **Resolution:** None needed for config. The connections will connect when the laptop is on site.
