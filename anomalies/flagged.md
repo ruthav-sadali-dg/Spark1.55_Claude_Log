@@ -298,3 +298,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Reach devices on a 7010 switch from a laptop with a static 10.11.0.251/24.
 - **Actual:** Link was up and multicast frames arrived (likely STP/LLDP), but there were no ARP replies and 0 broadcasts received.
 - **Resolution:** Advised the user to check the port's VLAN and port security, try a port next to a live device, and confirm the device subnet. A pktmon LLDP capture was offered.
+
+## 20261215-001 – step 1 – 2026-12-15
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Fast-forward dev to origin/dev.
+- **Actual:** Uncommitted local fixes (PointsList/code.py) overlapped with incoming upstream changes (8 commits, 3277 files, through e45e018c #136).
+- **Resolution:** `git stash push -u`, `git pull --ff-only`, `git stash pop`. Popped cleanly; MDC_New view.json edit followed upstream's move into the spark-155 project.
