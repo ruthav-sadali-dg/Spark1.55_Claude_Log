@@ -340,3 +340,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Find why everything went down.
 - **Actual:** The laptop's field Ethernet link flapped 10 times today. Each flap removes the WSL `10.12.N.0/24` routes and leaves IO-01's SNMP sessions stale.
 - **Resolution:** Restarted IO-01 and told the user to re-add the routes. The flaps come from the cable, port or switch (or the cable being moved), so the user needs to check that.
+
+## 20261216-006 – step 1 – 2026-12-16
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Find why the humidifier is not visible.
+- **Actual:** Static review found the humidifier button present in the spark-155 MDC unit view and inherited by Snyder; no hidden/visibility issue. Candidate causes only: missing 2-segment PointsList route in spark-155, local device config lacks MDC-03..06 humidifiers, 6 of 16 MDC-01 members disabled.
+- **Resolution:** Reported findings to user and asked which screen/site/MDC they are looking at.
