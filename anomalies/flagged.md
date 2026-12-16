@@ -316,3 +316,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Have the MDC-05 devices connect.
 - **Actual:** No 10.12.5.x devices answered. The MDC-03 PLC also failed to answer, so the laptop is off the construction network.
 - **Resolution:** None needed for config. The connections will connect when the laptop is on site.
+
+## 20261216-001 – step 1 – 2026-12-16
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Find why the IOT UPS/PDU screens show no data.
+- **Actual:** IO-01 can't reach any field device. That includes the PLCs, ATS, breakers, IOT devices and the 10.12.0.1 gateway. It started after the laptop went to sleep or changed networks. A second default route, eth4 on 10.35.x (corporate network), exists alongside the field adapter.
+- **Resolution:** Told the user to confirm the Windows ping, unplug and replug or reset the field adapter, drop the corporate network/VPN, then restart IO-01 or run `wsl --shutdown` and recreate the proxy.
