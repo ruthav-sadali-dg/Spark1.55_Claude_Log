@@ -352,3 +352,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Read IO-01 logs and live tag values to diagnose MDC-05 CB values
 - **Actual:** /usr/local/bin/ignition/logs/wrapper.log is a symlink to /dev/stdout, so grep on it hangs. The gateway API (/openapi) returned 403 with GATEWAY_API_TOKEN, so live tag values couldn't be read.
 - **Resolution:** Used `docker logs` instead. Checked the driver connection state through /proc/net/tcp6 inside the container, and tested Modbus reads directly from Windows.
+## 20261216-010 – step 3 – 2026-12-16
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Generate SERVER-CONFIG.md from live stack and repo config
+- **Actual:** The field Ethernet adapter was Disconnected (link dropped at 16:15). The doc generator also mangled non-ASCII characters into '?' (PowerShell Set-Content -Encoding ascii).
+- **Resolution:** Recorded the link state in the doc and told the user. Switched the generator to ASCII arrows and dashes and regenerated.
