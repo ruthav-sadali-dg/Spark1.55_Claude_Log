@@ -334,3 +334,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Reproduce the FIC UPS-A ping failure and the web-server failure.
 - **Actual:** From Windows both pinged, and both served HTTP 200 on port 80. Port 443 was closed on both.
 - **Resolution:** Explained the cause: Windows reaches devices directly on the /16 by relying on the router answering ARP for them, which is unreliable. IO-01 uses the WSL route through 10.12.0.1 instead. For the web UI, browse to `http://` explicitly, because the browser may be upgrading to https, which is closed.
+
+## 20261216-005 – step 1 – 2026-12-16
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Find why everything went down.
+- **Actual:** The laptop's field Ethernet link flapped 10 times today. Each flap removes the WSL `10.12.N.0/24` routes and leaves IO-01's SNMP sessions stale.
+- **Resolution:** Restarted IO-01 and told the user to re-add the routes. The flaps come from the cable, port or switch (or the cable being moved), so the user needs to check that.
