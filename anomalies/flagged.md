@@ -346,3 +346,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Find why the humidifier is not visible.
 - **Actual:** Static review found the humidifier button present in the spark-155 MDC unit view and inherited by Snyder; no hidden/visibility issue. Candidate causes only: missing 2-segment PointsList route in spark-155, local device config lacks MDC-03..06 humidifiers, 6 of 16 MDC-01 members disabled.
 - **Resolution:** Reported findings to user and asked which screen/site/MDC they are looking at.
+
+## 20261216-009 – step 1 – 2026-12-16
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Read IO-01 logs and live tag values to diagnose MDC-05 CB values
+- **Actual:** /usr/local/bin/ignition/logs/wrapper.log is a symlink to /dev/stdout, so grep on it hangs. The gateway API (/openapi) returned 403 with GATEWAY_API_TOKEN, so live tag values couldn't be read.
+- **Resolution:** Used `docker logs` instead. Checked the driver connection state through /proc/net/tcp6 inside the container, and tested Modbus reads directly from Windows.
