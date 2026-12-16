@@ -322,3 +322,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Find why the IOT UPS/PDU screens show no data.
 - **Actual:** IO-01 can't reach any field device. That includes the PLCs, ATS, breakers, IOT devices and the 10.12.0.1 gateway. It started after the laptop went to sleep or changed networks. A second default route, eth4 on 10.35.x (corporate network), exists alongside the field adapter.
 - **Resolution:** Told the user to confirm the Windows ping, unplug and replug or reset the field adapter, drop the corporate network/VPN, then restart IO-01 or run `wsl --shutdown` and recreate the proxy.
+
+## 20261216-002 – step 2 – 2026-12-16
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Read the MDC-05 IOT UPS values.
+- **Actual:** Both AP9641 cards answer SNMP, but every UPS OID returns noSuchName. Both cards rebooted around 11:40 MST, when the SCADA values went bad.
+- **Resolution:** Sent the user to field checks: UPS on and display normal, the card web UI (Logs, "communication lost"), reseat the card or restart the management interface. No SCADA change needed.
