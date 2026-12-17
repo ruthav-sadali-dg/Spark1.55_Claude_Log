@@ -362,3 +362,14 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Edit the BOM xlsx with openpyxl and recalc with LibreOffice
 - **Actual:** No openpyxl in WSL python, no Windows python (Store alias only), no LibreOffice. The rack qty cell G81 had a d-mmm date format.
 - **Resolution:** Used a temporary venv at /tmp/xlsxenv (deleted afterwards). Left formulas untouched and set fullCalcOnLoad so Excel recalculates. Reset the number format on the changed qty cells to General.
+## 20261217-002 – step 1 – 2026-12-17
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** git fetch origin dev
+- **Actual:** WSL couldn't reach github.com:443. After the laptop joined a new Wi-Fi (192.168.3.201/22), WSL's lowest-metric default route pointed at the field Ethernet gateway 10.12.0.1, which has no internet.
+- **Resolution:** Ran `wsl -u root -- ip route del default via 10.12.0.1 dev eth0`. This doesn't persist, and the 10.12.0.0/16 on-link route stays.
+
+## 20261217-002 – step 2 – 2026-12-17
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** git pull latest dev
+- **Actual:** Blocked by 3 locally modified files that upstream also changed (PointsList code.py, MDC_New view.json, TruONE UDT) and 6 untracked RIOT PDU tag files that upstream adds, with different content.
+- **Resolution:** Stashed only those 9 files with a label (stash@{0} "pre-pull WIP 2026-12-17 (MDC-02 visit)") and ran `git pull --ff-only`. Kept the MDC-05 PrimaryPLC fix and the gateway runtime files in place.
