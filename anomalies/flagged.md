@@ -357,3 +357,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Generate SERVER-CONFIG.md from live stack and repo config
 - **Actual:** The field Ethernet adapter was Disconnected (link dropped at 16:15). The doc generator also mangled non-ASCII characters into '?' (PowerShell Set-Content -Encoding ascii).
 - **Resolution:** Recorded the link state in the doc and told the user. Switched the generator to ASCII arrows and dashes and regenerated.
+## 20261217-001 – step 1 – 2026-12-17
+- **Directory:** /home/sadalir/crusoe.mdc.scada (file in C:\Users\SadaliR\Downloads)
+- **Intended:** Edit the BOM xlsx with openpyxl and recalc with LibreOffice
+- **Actual:** No openpyxl in WSL python, no Windows python (Store alias only), no LibreOffice. The rack qty cell G81 had a d-mmm date format.
+- **Resolution:** Used a temporary venv at /tmp/xlsxenv (deleted afterwards). Left formulas untouched and set fullCalcOnLoad so Excel recalculates. Reset the number format on the changed qty cells to General.
