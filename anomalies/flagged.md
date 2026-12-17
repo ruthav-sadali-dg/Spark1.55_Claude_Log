@@ -373,3 +373,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** git pull latest dev
 - **Actual:** Blocked by 3 locally modified files that upstream also changed (PointsList code.py, MDC_New view.json, TruONE UDT) and 6 untracked RIOT PDU tag files that upstream adds, with different content.
 - **Resolution:** Stashed only those 9 files with a label (stash@{0} "pre-pull WIP 2026-12-17 (MDC-02 visit)") and ran `git pull --ff-only`. Kept the MDC-05 PrimaryPLC fix and the gateway runtime files in place.
+## 20261217-003 – step 1 – 2026-12-17
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Reproduce "can ping 10.12.1.70 but not .71 through the switch"
+- **Actual:** From the laptop, .71 answered and .70 got "Destination host unreachable" from 10.12.0.1. The only switch configs available were for GPU05 (MDC-05).
+- **Resolution:** Explained the per-switch VLAN 410 plus static destination NAT design and gave a check list for the MDC-02 switch (NAT entry on the same switch as the port, VLAN 410 access, device gateway 10.11.0.1).
