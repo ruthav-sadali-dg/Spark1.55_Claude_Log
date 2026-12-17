@@ -378,3 +378,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Reproduce "can ping 10.12.1.70 but not .71 through the switch"
 - **Actual:** From the laptop, .71 answered and .70 got "Destination host unreachable" from 10.12.0.1. The only switch configs available were for GPU05 (MDC-05).
 - **Resolution:** Explained the per-switch VLAN 410 plus static destination NAT design and gave a check list for the MDC-02 switch (NAT entry on the same switch as the port, VLAN 410 access, device gateway 10.11.0.1).
+## 20261217-004 – step 3 – 2026-12-17
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Confirm the new comms status shows Disconnected for the unplugged IOT UPS A
+- **Actual:** UPS-A showed Disconnected as expected. IOT UPS B (10.12.1.81) also showed Disconnected: it doesn't answer ping and IO-01 logs "GET failed" for it.
+- **Resolution:** Reported to the user so they can check UPS-B's cable and switch NAT at MDC-02.
