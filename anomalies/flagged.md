@@ -400,3 +400,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Confirm IoT UPS/PDU SNMP after IO-01 restart.
 - **Actual:** MDC-01 IoT UPS-B (10.12.1.81) no longer answers ping or SNMP (it answered at 09:45). IoT PDU-A (10.12.1.95) pings but still gives no SNMP reply.
 - **Resolution:** Reported to the user; field check needed (UPS-B NMC power/cable, PDU-A SNMP settings).
+
+## 20261218-001 – step 11 – 2026-12-18
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Check TCP 502 to the MDC-01 Humidifier and FIC-UPS-A from inside IO-01.
+- **Actual:** A quick script reported OPEN for both, because `timeout` kills bash with no message and the script took empty output to mean success. The real exit code was 124 (timeout).
+- **Resolution:** Rechecked using the exit code. Both fail. Always test `docker exec ... timeout N bash -c "</dev/tcp/h/p"` by its exit code, not its output.
