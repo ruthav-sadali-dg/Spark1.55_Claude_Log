@@ -406,3 +406,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Check TCP 502 to the MDC-01 Humidifier and FIC-UPS-A from inside IO-01.
 - **Actual:** A quick script reported OPEN for both, because `timeout` kills bash with no message and the script took empty output to mean success. The real exit code was 124 (timeout).
 - **Resolution:** Rechecked using the exit code. Both fail. Always test `docker exec ... timeout N bash -c "</dev/tcp/h/p"` by its exit code, not its output.
+
+## 20261218-001 – step 14 – 2026-12-18
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Confirm particle and dust sensors on MDC-01 HUB-2 (10.12.1.49) after the user connected them.
+- **Actual:** HUB-2 reports no sensors at all over Modbus (IllegalDataAddress on every register, including onboard port 0). HUB-1 lost ports 3 and 5.
+- **Resolution:** Asked the user to power-cycle HUB-2 and check its web UI sensor list and Modbus settings, then re-scan.
