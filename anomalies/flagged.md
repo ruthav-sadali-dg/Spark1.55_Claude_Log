@@ -383,3 +383,8 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Confirm the new comms status shows Disconnected for the unplugged IOT UPS A
 - **Actual:** UPS-A showed Disconnected as expected. IOT UPS B (10.12.1.81) also showed Disconnected: it doesn't answer ping and IO-01 logs "GET failed" for it.
 - **Resolution:** Reported to the user so they can check UPS-B's cable and switch NAT at MDC-02.
+## 20261218-001 – step 1 – 2026-12-18
+- **Directory:** /home/sadalir/crusoe.mdc.scada (Claude Code on Windows)
+- **Intended:** Run docker/ip commands through `wsl -- bash -c '...'` from PowerShell.
+- **Actual:** PowerShell rejected the bash `<<<` here-string, and zsh choked on the `{{.Status}}` Go template quoting.
+- **Resolution:** Wrote small bash scripts to the scratchpad and ran them with `wsl -d Ubuntu-24.04 -- bash /mnt/c/.../script.sh`.
