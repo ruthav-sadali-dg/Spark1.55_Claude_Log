@@ -388,3 +388,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Run docker/ip commands through `wsl -- bash -c '...'` from PowerShell.
 - **Actual:** PowerShell rejected the bash `<<<` here-string, and zsh choked on the `{{.Status}}` Go template quoting.
 - **Resolution:** Wrote small bash scripts to the scratchpad and ran them with `wsl -d Ubuntu-24.04 -- bash /mnt/c/.../script.sh`.
+
+## 20261218-001 – step 4 – 2026-12-18
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Read live CB/ATS tag values via the gateway REST API (`/data/api/v1/tags/export`) with GATEWAY_API_TOKEN.
+- **Actual:** HTTP 403: the cicd token has no tag-read permission.
+- **Resolution:** Read the devices directly over Modbus and used the IO-01 log/comms alarms instead; asked the user to confirm in the UI.
