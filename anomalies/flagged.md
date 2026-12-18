@@ -412,3 +412,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Confirm particle and dust sensors on MDC-01 HUB-2 (10.12.1.49) after the user connected them.
 - **Actual:** HUB-2 reports no sensors at all over Modbus (IllegalDataAddress on every register, including onboard port 0). HUB-1 lost ports 3 and 5.
 - **Resolution:** Asked the user to power-cycle HUB-2 and check its web UI sensor list and Modbus settings, then re-scan.
+
+## 20261218-001 – step 15 – 2026-12-18
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Re-scan HUB-2 after the power-cycle.
+- **Actual:** HUB-2 is unreachable. SW20B returns "destination host unreachable" for 10.12.1.49, so it can't ARP 10.11.0.49 on VLAN 410.
+- **Resolution:** Asked the user to check the hub's link and its IP settings (10.11.0.49/24, gateway 10.11.0.1) and `show arp` on SW20B.
