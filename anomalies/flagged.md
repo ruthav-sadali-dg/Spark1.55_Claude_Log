@@ -394,3 +394,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Read live CB/ATS tag values via the gateway REST API (`/data/api/v1/tags/export`) with GATEWAY_API_TOKEN.
 - **Actual:** HTTP 403: the cicd token has no tag-read permission.
 - **Resolution:** Read the devices directly over Modbus and used the IO-01 log/comms alarms instead; asked the user to confirm in the UI.
+
+## 20261218-001 – step 6 – 2026-12-18
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Confirm IoT UPS/PDU SNMP after IO-01 restart.
+- **Actual:** MDC-01 IoT UPS-B (10.12.1.81) no longer answers ping or SNMP (it answered at 09:45). IoT PDU-A (10.12.1.95) pings but still gives no SNMP reply.
+- **Resolution:** Reported to the user; field check needed (UPS-B NMC power/cable, PDU-A SNMP settings).
