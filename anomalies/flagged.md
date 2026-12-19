@@ -418,3 +418,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Re-scan HUB-2 after the power-cycle.
 - **Actual:** HUB-2 is unreachable. SW20B returns "destination host unreachable" for 10.12.1.49, so it can't ARP 10.11.0.49 on VLAN 410.
 - **Resolution:** Asked the user to check the hub's link and its IP settings (10.11.0.49/24, gateway 10.11.0.1) and `show arp` on SW20B.
+
+## 20261218-001 – step 16 – 2026-12-18
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Confirm HUB-2 is back and HUB-1 shows ports 0-6 after the reboot and re-seating.
+- **Actual:** HUB-2 is still unreachable. SW20B returns host unreachable. HUB-1 port 6 is missing. HUB-1 RJ45 sensor cables keep falling out.
+- **Resolution:** Asked the user to check HUB-2's uplink, link lights and IP settings on site, and to re-seat or replace HUB-1's port 6 cable.
