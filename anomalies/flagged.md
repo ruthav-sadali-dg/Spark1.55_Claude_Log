@@ -424,3 +424,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Confirm HUB-2 is back and HUB-1 shows ports 0-6 after the reboot and re-seating.
 - **Actual:** HUB-2 is still unreachable. SW20B returns host unreachable. HUB-1 port 6 is missing. HUB-1 RJ45 sensor cables keep falling out.
 - **Resolution:** Asked the user to check HUB-2's uplink, link lights and IP settings on site, and to re-seat or replace HUB-1's port 6 cable.
+
+## 20261218-002 – step 3 – 2026-12-18
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Document the server configuration.
+- **Actual:** The live IO-01 device MDC-01-PLC-1 uses 10.12.0.86, but the repo spec `ab-logix.json` says 10.12.1.86. There's also a stale gateway-network connection from `sny-edge-01` pending approval, and old `sny-edge_*` volumes.
+- **Resolution:** Flagged in SERVER-CONFIG.md and to the user. No change made.
