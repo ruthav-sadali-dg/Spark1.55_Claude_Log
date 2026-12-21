@@ -448,3 +448,10 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** IOT-UPS-B (10.12.1.81) shows Connected once SNMP is enabled.
 - **Actual:** WSL got SNMP replies, but IO-01 got none. A conntrack entry for the container's UDP flow sent the replies to 10.255.255.254. Each 2 s poll kept that entry alive.
 - **Resolution:** `apt install conntrack`, then `conntrack -D -p udp -d 10.12.1.81 --dport 161`. The new entry is correct and polling recovered. Restarting IO-01, which changes the source port, also works.
+
+## 20261221-001 – step 7 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Find why IOT-UPS-A is not shown when UPS-B is.
+- **Actual:** The network path for A is healthy: 48 of 48 SNMP requests were answered and delivered into IO-01, with no driver errors. The historian has no new UPS-A values after 15:01:41 CST.
+- **Resolution:** Open. The problem is above the driver (tags, MQTT or the screen). Waiting for the user to say what they see.
+
