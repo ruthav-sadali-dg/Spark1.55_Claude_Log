@@ -483,3 +483,10 @@ Steps where the actual result deviated from the stated intent.
 - **Actual:** Each disable/enable in the IO gateway leaves that Embr SNMP 0.5.4 device permanently Disconnected while data keeps polling. The timestamps match the toggles to the second. Firmware and network are not the cause.
 - **Resolution:** Stop toggling SNMP devices. Recover with an IO-01 restart while the laptop network is stable, then check conntrack for udp/161.
 
+
+## 20261221-001 – step 17 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Verify Hardwired Alarm Active after fixing the UDT tag names.
+- **Actual:** MDC-01-PLC-1 (10.12.0.86) stopped answering at 16:06 CST (no ARP or TCP), so the PLC tags are bad quality and the alarm is still null.
+- **Resolution:** Asked the user to check PLC-1 power, link and switch port. The fix is in place and will apply once the PLC answers.
+
