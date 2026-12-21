@@ -490,3 +490,10 @@ Steps where the actual result deviated from the stated intent.
 - **Actual:** MDC-01-PLC-1 (10.12.0.86) stopped answering at 16:06 CST (no ARP or TCP), so the PLC tags are bad quality and the alarm is still null.
 - **Resolution:** Asked the user to check PLC-1 power, link and switch port. The fix is in place and will apply once the PLC answers.
 
+
+## 20261221-001 – step 18 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Explain null current on the PDU screens.
+- **Actual:** The rack PDUs (172.24.102.x) can't be reached from the laptop. A test route via 10.12.0.1 got no replies.
+- **Resolution:** The rack PDU current stays null on this laptop until there's a path to 172.24.102.x. IoT PDUs read 0 A, not null.
+
