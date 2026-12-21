@@ -469,3 +469,10 @@ Steps where the actual result deviated from the stated intent.
 - **Actual:** At the same minute the laptop NIC moved to 10.11.0.250/16 at 100 Mbps. All 10.12.x SNMP left via Wi-Fi with no replies.
 - **Resolution:** User to restore 10.12.0.250/16 on the switch uplink, then clear conntrack for udp/161.
 
+
+## 20261221-001 – step 13 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** UPS A and B show Connected once polling works.
+- **Actual:** Polling is error-free and values are recorded, but the Embr device status and CommsStatus stay Disconnected on both UPSs. That has been true since both run NMC firmware 2.5.5.1. B was Connected on 2.1.2.5.
+- **Resolution:** Open. The firmware vs Embr 0.5.4 health check is suspected. Asked the user to compare the PDUs' status, and offered next steps.
+
