@@ -436,3 +436,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Fetch dev from GitHub.
 - **Actual:** Fetch failed; WSL default route pointed at the field NIC (10.12.0.1).
 - **Resolution:** Deleted the route as root and fetched again.
+
+## 20261221-001 – steps 2 and 4 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Working stack on dev with field data and historian recording.
+- **Actual:** Ignition trial expired on all 3 gateways, so MQTT and the historian are stopped (newest sample 2026-12-18 23:53 UTC). Restarting did not reset it. Most MDC-01 devices and SW20B are unreachable, and the switch at 10.12.0.1 has a different MAC than on 2026-12-18.
+- **Resolution:** Open. User to reset the trial or apply licences, and confirm which switch the laptop is plugged into.
