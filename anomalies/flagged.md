@@ -430,3 +430,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Document the server configuration.
 - **Actual:** The live IO-01 device MDC-01-PLC-1 uses 10.12.0.86, but the repo spec `ab-logix.json` says 10.12.1.86. There's also a stale gateway-network connection from `sny-edge-01` pending approval, and old `sny-edge_*` volumes.
 - **Resolution:** Flagged in SERVER-CONFIG.md and to the user. No change made.
+
+## 20261221-001 – step 1 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Fetch dev from GitHub.
+- **Actual:** Fetch failed; WSL default route pointed at the field NIC (10.12.0.1).
+- **Resolution:** Deleted the route as root and fetched again.
