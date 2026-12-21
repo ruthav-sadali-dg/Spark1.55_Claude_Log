@@ -476,3 +476,10 @@ Steps where the actual result deviated from the stated intent.
 - **Actual:** Polling is error-free and values are recorded, but the Embr device status and CommsStatus stay Disconnected on both UPSs. That has been true since both run NMC firmware 2.5.5.1. B was Connected on 2.1.2.5.
 - **Resolution:** Open. The firmware vs Embr 0.5.4 health check is suspected. Asked the user to compare the PDUs' status, and offered next steps.
 
+
+## 20261221-001 – step 14 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Bring the IoT UPS/PDU status back to Connected.
+- **Actual:** Each disable/enable in the IO gateway leaves that Embr SNMP 0.5.4 device permanently Disconnected while data keeps polling. The timestamps match the toggles to the second. Firmware and network are not the cause.
+- **Resolution:** Stop toggling SNMP devices. Recover with an IO-01 restart while the laptop network is stable, then check conntrack for udp/161.
+
