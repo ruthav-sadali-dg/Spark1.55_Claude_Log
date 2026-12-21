@@ -462,3 +462,10 @@ Steps where the actual result deviated from the stated intent.
 - **Actual:** UPS-A is error-free on the wire and in IO-01. UPS-B fails 13-21 GETs/min but the user sees it Connected. PDU-B (.96) doesn't answer at all.
 - **Resolution:** Open. Asked the user to confirm the device row and address, and offered an IO-01 restart. PDU-B: check the device and SW20B.
 
+
+## 20261221-001 – step 11 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** IO-01 restart clears UPS A Disconnected.
+- **Actual:** At the same minute the laptop NIC moved to 10.11.0.250/16 at 100 Mbps. All 10.12.x SNMP left via Wi-Fi with no replies.
+- **Resolution:** User to restore 10.12.0.250/16 on the switch uplink, then clear conntrack for udp/161.
+
