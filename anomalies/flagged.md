@@ -455,3 +455,10 @@ Steps where the actual result deviated from the stated intent.
 - **Actual:** The network path for A is healthy: 48 of 48 SNMP requests were answered and delivered into IO-01, with no driver errors. The historian has no new UPS-A values after 15:01:41 CST.
 - **Resolution:** Open. The problem is above the driver (tags, MQTT or the screen). Waiting for the user to say what they see.
 
+
+## 20261221-001 – step 10 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Find why IOT-UPS-A shows Disconnected after the toggles, and why the IoT PDU isn't Connected.
+- **Actual:** UPS-A is error-free on the wire and in IO-01. UPS-B fails 13-21 GETs/min but the user sees it Connected. PDU-B (.96) doesn't answer at all.
+- **Resolution:** Open. Asked the user to confirm the device row and address, and offered an IO-01 restart. PDU-B: check the device and SW20B.
+
