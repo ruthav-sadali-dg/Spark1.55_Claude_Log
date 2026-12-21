@@ -442,3 +442,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Working stack on dev with field data and historian recording.
 - **Actual:** Ignition trial expired on all 3 gateways, so MQTT and the historian are stopped (newest sample 2026-12-18 23:53 UTC). Restarting did not reset it. Most MDC-01 devices and SW20B are unreachable, and the switch at 10.12.0.1 has a different MAC than on 2026-12-18.
 - **Resolution:** Open. User to reset the trial or apply licences, and confirm which switch the laptop is plugged into.
+
+## 20261221-001 – step 6 – 2026-12-21
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** IOT-UPS-B (10.12.1.81) shows Connected once SNMP is enabled.
+- **Actual:** WSL got SNMP replies, but IO-01 got none. A conntrack entry for the container's UDP flow sent the replies to 10.255.255.254. Each 2 s poll kept that entry alive.
+- **Resolution:** `apt install conntrack`, then `conntrack -D -p udp -d 10.12.1.81 --dport 161`. The new entry is correct and polling recovered. Restarting IO-01, which changes the source port, also works.
