@@ -1,0 +1,7 @@
+{"type":"session_start","session_id":"20261222-002","timestamp":"2026-12-22T11:06:32-07:00","cwd":"/home/sadalir/crusoe.mdc.scada","task":"Create Ignition gateway backups, historian backup, and document server configuration (containers, network, OPC UA)"}
+{"type":"result","step":1,"timestamp":"2026-12-22T11:06:55-07:00","status":"success","output":"gwbk SNK-01-frontend-20261222-110649.gwbk size=10960781","deviation":false,"deviation_notes":""}
+{"type":"result","step":1,"timestamp":"2026-12-22T11:07:13-07:00","status":"success","output":"gwbk SNK-01-backend-20261222-110649.gwbk size=43827544","deviation":false,"deviation_notes":""}
+{"type":"result","step":1,"timestamp":"2026-12-22T11:07:20-07:00","status":"success","output":"gwbk SNK-01-io-01-20261222-110649.gwbk size=5024688","deviation":false,"deviation_notes":""}
+{"type":"result","step":2,"timestamp":"2026-12-22T11:07:58-07:00","status":"success","output":"pg_dump historian size=11524066","deviation":false,"deviation_notes":""}
+{"type":"result","step":3,"timestamp":"2026-12-22T11:12:13-07:00","status":"success","output":"alarm journal pg_dump captured","deviation":false,"deviation_notes":""}
+{"type":"result","step":4,"timestamp":"2026-12-22T11:12:13-07:00","status":"success","output":"SERVER-CONFIG-20261222.md written (containers, network, OPCUA, 247 device connections, modules, DBs)","deviation":false,"deviation_notes":""}
