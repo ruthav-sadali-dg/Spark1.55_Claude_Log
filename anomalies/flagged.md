@@ -509,3 +509,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Confirm PE eligibility for a TAMU ESET degree
 - **Actual:** Texas requires 8 years of experience for ETAC degrees, not the ~4 stated earlier
 - **Resolution:** Corrected in the follow-up answer
+
+## 20261222-003 – step 1 – 2026-12-22
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** reach github to fetch/pull latest dev
+- **Actual:** field NIC eth1 (back up for MDC-06 work) re-added a default route via 10.11.0.1 at metric 25, below corp eth4 (metric 35), so github was unreachable over HTTPS
+- **Resolution:** dropped only the field default route (`ip route del default via 10.11.0.1 dev eth1` as root); field device routes preserved, internet restored via eth4. Recurring WSL mirrored-mode issue.
