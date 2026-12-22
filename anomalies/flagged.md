@@ -515,3 +515,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** reach github to fetch/pull latest dev
 - **Actual:** field NIC eth1 (back up for MDC-06 work) re-added a default route via 10.11.0.1 at metric 25, below corp eth4 (metric 35), so github was unreachable over HTTPS
 - **Resolution:** dropped only the field default route (`ip route del default via 10.11.0.1 dev eth1` as root); field device routes preserved, internet restored via eth4. Recurring WSL mirrored-mode issue.
+
+## 20261222-003 – step 6 – 2026-12-22
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** MDC-06 Infrasensing hubs (10.12.6.48/.49) connect in the IO gateway
+- **Actual:** laptop could ping the hubs but the IO-01 container could not; every MDC-06 device read Disconnected. Only field route was `10.12.0.0/16 dev eth1 scope link`, usable by the host (proxy-ARP) but not by forwarded container traffic. conntrack flush did not fix it.
+- **Resolution:** `ip route replace 10.12.6.0/24 via 10.12.0.1 dev eth1` (root) + `docker compose restart IO-01`. tcpdump/conntrack confirmed ESTABLISHED Modbus 502 to the hubs. Route is non-persistent. Memory field-network-wsl-mirrored updated.
