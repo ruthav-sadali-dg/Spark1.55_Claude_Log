@@ -503,3 +503,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Find the earlier cybersecurity roles/companies conversation
 - **Actual:** Not in the log repo or local transcripts
 - **Resolution:** Used the related career session 20261204-003 as background and told the user
+
+## 20261222-003 – step 2 – 2026-12-22
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Confirm PE eligibility for a TAMU ESET degree
+- **Actual:** Texas requires 8 years of experience for ETAC degrees, not the ~4 stated earlier
+- **Resolution:** Corrected in the follow-up answer
