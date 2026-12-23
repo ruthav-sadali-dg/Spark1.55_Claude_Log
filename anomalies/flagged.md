@@ -527,3 +527,15 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Append the session summary to the log repo with a bash heredoc sent from PowerShell through `wsl -- bash -c '...'`, then commit and push.
 - **Actual:** PowerShell/WSL argument passing broke the quoting. The text ran through zsh, and every backtick-quoted command in the markdown was executed as command substitution. That re-ran `docker compose down`, `git checkout dev && git pull --ff-only origin dev` and `docker compose up -d` in the project. No summary was written and nothing was committed (exit 127).
 - **Resolution:** Nothing was harmed because the re-run was the same requested sequence. The stack came back healthy on dev @ 4cf6e1b4. The summary and anomaly were rewritten with file tools in the scratchpad and appended with plain `cat >>`. Lesson: never pass multi-line text containing backticks or quotes through `wsl -- bash -c` from PowerShell. Write it to a file first.
+
+## 20261223-002 – step 2 – 2026-12-23
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Set the rendered MDC-06-PLC-1 connection back to the spec IP 10.12.6.86, then live-rescan IO-01 with `POST /data/api/v1/scan/config`.
+- **Actual:** The rescan returned 403 because IO-01 rejected GATEWAY_API_TOKEN. Step 3 then showed that 10.12.6.86 doesn't exist on the network: ARP stays Incomplete and no switch proxy-ARPs it. The PLC really answers at 10.12.0.86 with its own MAC, BC-F4-99-22-34-53. I had misread the user's "PLC ip is 10.12.0.86 instead of 10.12.6.86" as "should be 10.12.6.86".
+- **Resolution:** Restored the hand-set 10.12.0.86 from a backup. The real cause of the blank ATS screen was the tags, not the IP: MDC-06 PrimaryPLC had `MDC: "03"`, copied in from PR #136. Fixed it to "06" and restarted IO-01.
+
+## 20261223-002 – step 4 – 2026-12-23
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Restart IO-01, then check the connection from inside the container.
+- **Actual:** The restart worked, but the check script hung after "healthy" (a `sudo -n` or `docker exec -u root` step) and had to be stopped.
+- **Resolution:** Verified from WSL as root with `grep dport=44818 /proc/net/nf_conntrack`: two ESTABLISHED sessions to 10.12.0.86. Lesson: run conntrack checks as `wsl -u root`, and wrap every check in `timeout`.
