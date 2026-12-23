@@ -539,3 +539,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** Restart IO-01, then check the connection from inside the container.
 - **Actual:** The restart worked, but the check script hung after "healthy" (a `sudo -n` or `docker exec -u root` step) and had to be stopped.
 - **Resolution:** Verified from WSL as root with `grep dport=44818 /proc/net/nf_conntrack`: two ESTABLISHED sessions to 10.12.0.86. Lesson: run conntrack checks as `wsl -u root`, and wrap every check in `timeout`.
+
+## 20261223-003 – step 4 – 2026-12-23
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Gather the OPC UA connection, MQTT and Traefik router config with one inventory script.
+- **Actual:** `for f in $(find ...)` split resource paths that contain spaces ("Ignition OPC UA Server", "Sparkplug B", "Default Set"), so jq failed on the pieces. The Traefik router-rule query returned nothing because the compose file uses a `traefik.hostname` label instead of router rules.
+- **Resolution:** Read the affected values with ls and by grepping docker-compose.yml, and confirmed the URLs with `curl.exe` against `http://<svc>.localtest.me` (302 to https). Next time, use `find -print0 | xargs -0` or `while read`.
