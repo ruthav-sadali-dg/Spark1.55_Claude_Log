@@ -521,3 +521,9 @@ Steps where the actual result deviated from the stated intent.
 - **Intended:** MDC-06 Infrasensing hubs (10.12.6.48/.49) connect in the IO gateway
 - **Actual:** laptop could ping the hubs but the IO-01 container could not; every MDC-06 device read Disconnected. Only field route was `10.12.0.0/16 dev eth1 scope link`, usable by the host (proxy-ARP) but not by forwarded container traffic. conntrack flush did not fix it.
 - **Resolution:** `ip route replace 10.12.6.0/24 via 10.12.0.1 dev eth1` (root) + `docker compose restart IO-01`. tcpdump/conntrack confirmed ESTABLISHED Modbus 502 to the hubs. Route is non-persistent. Memory field-network-wsl-mirrored updated.
+
+## 20261223-001 – step 4 – 2026-12-23
+- **Directory:** /home/sadalir/crusoe.mdc.scada
+- **Intended:** Append the session summary to the log repo with a bash heredoc sent from PowerShell through `wsl -- bash -c '...'`, then commit and push.
+- **Actual:** PowerShell/WSL argument passing broke the quoting. The text ran through zsh, and every backtick-quoted command in the markdown was executed as command substitution. That re-ran `docker compose down`, `git checkout dev && git pull --ff-only origin dev` and `docker compose up -d` in the project. No summary was written and nothing was committed (exit 127).
+- **Resolution:** Nothing was harmed because the re-run was the same requested sequence. The stack came back healthy on dev @ 4cf6e1b4. The summary and anomaly were rewritten with file tools in the scratchpad and appended with plain `cat >>`. Lesson: never pass multi-line text containing backticks or quotes through `wsl -- bash -c` from PowerShell. Write it to a file first.
